@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="Play free Sudoku online at SudokuDaily. Easy, Medium, Hard and Expert puzzles updated daily. No account needed — just open and play.">
+<meta name="keywords" content="sudoku, play sudoku online, free sudoku, daily sudoku, sudoku puzzles, sudoku game">
+<meta property="og:title" content="SudokuDaily — Play Free Sudoku Online">
+<meta property="og:description" content="Play free Sudoku online. Easy to Expert difficulty, daily puzzles, notes mode, hints and more. No account needed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sudokudaily.online">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sudokudaily.online">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta name="theme-color" content="#100e0b">
+<title>SudokuDaily — Play Free Sudoku Online | Easy to Expert Puzzles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+button{font-family:inherit;cursor:pointer;outline:none}
+
+:root{
+  --bg:#100e0b;
+  --surface:#1c1914;
+  --surface2:#252018;
+  --border:#2a2520;
+  --border2:#342e26;
+  --text:#e8e0d0;
+  --text-dim:#9a9088;
+  --text-muted:#5a5248;
+  --accent:#c9a96e;
+  --accent-dim:rgba(201,169,110,.13);
+  --given:#e8e0d0;
+  --placed:#c9a96e;
+  --note:#5a5248;
+  --note-hi:#9a9088;
+  --err:#e05c5c;
+  --err-bg:rgba(224,92,92,.09);
+  --hint:#3ecfb8;
+  --warn:#e8a84a;
+  --hi-group:rgba(201,169,110,.055);
+  --hi-same:rgba(201,169,110,.14);
+  --hi-sel:rgba(201,169,110,.22);
+  /* cell size for desktop right column — will be overridden on mobile */
+  --cs:52px;
+  --r:8px;--r-sm:5px;
+}
+
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Outfit',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+
+/* ════════════════════════════════
+   OUTER SHELL
+════════════════════════════════ */
+.app{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:0 20px 36px;
+  max-width:900px;
+  margin:0 auto;
+  width:100%;
+}
+
+/* ════════════════════════════════
+   HEADER
+════════════════════════════════ */
+header{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 0 14px;
+  border-bottom:1px solid var(--border);
+}
+.logo{font-family:'Fraunces',Georgia,serif;font-size:26px;font-weight:900;letter-spacing:-.5px;font-optical-sizing:auto}
+.logo em{font-style:normal;color:var(--accent)}
+.hdr-right{display:flex;gap:8px}
+.icon-btn{
+  width:36px;height:36px;border-radius:var(--r-sm);
+  border:1px solid var(--border);background:var(--surface);
+  color:var(--text-dim);display:flex;align-items:center;
+  justify-content:center;font-size:15px;transition:.15s;
+}
+.icon-btn:hover{border-color:var(--border2);color:var(--text);background:var(--surface2)}
+
+/* ════════════════════════════════
+   DIFF TABS
+════════════════════════════════ */
+.diff-tabs{
+  width:100%;display:flex;padding:10px 0;
+  border-bottom:1px solid var(--border);gap:2px;
+}
+.diff-tab{
+  flex:1;padding:7px 4px;text-align:center;
+  font-size:11.5px;font-weight:500;letter-spacing:.6px;
+  text-transform:uppercase;color:var(--text-muted);
+  background:none;border:none;border-radius:var(--r-sm);
+  transition:.15s;position:relative;
+}
+.diff-tab::after{
+  content:'';position:absolute;bottom:-10px;left:50%;
+  transform:translateX(-50%);width:0;height:2px;
+  background:var(--accent);border-radius:2px;transition:width .2s;
+}
+.diff-tab.active{color:var(--accent)}
+.diff-tab.active::after{width:65%}
+.diff-tab:hover:not(.active){color:var(--text-dim)}
+
+/* ════════════════════════════════
+   TWO-COLUMN BODY
+════════════════════════════════ */
+.body{
+  width:100%;
+  display:flex;
+  flex-direction:row;
+  align-items:flex-start;
+  gap:24px;
+  padding-top:18px;
+}
+
+/* ── LEFT PANEL ── */
+.left{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  width:200px;
+  flex-shrink:0;
+}
+
+/* ── RIGHT PANEL ── */
+.right{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:14px;
+  flex:1;
+}
+
+/* ════════════════════════════════
+   GAME INFO (lives in right col)
+════════════════════════════════ */
+.game-info{
+  width:100%;display:flex;
+  align-items:center;justify-content:space-between;
+}
+.ti-wrap{display:flex;align-items:center;gap:8px}
+.ti-lbl{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted)}
+#timerDisplay{
+  font-family:'JetBrains Mono',monospace;font-size:22px;
+  font-weight:600;color:var(--text);letter-spacing:1.5px;min-width:60px;
+}
+#pauseBtn{
+  width:28px;height:28px;border-radius:var(--r-sm);
+  border:1px solid var(--border);background:var(--surface);
+  color:var(--text-dim);font-size:11px;
+  display:flex;align-items:center;justify-content:center;transition:.15s;
+}
+#pauseBtn:hover{border-color:var(--border2);color:var(--text)}
+.mk-wrap{display:flex;align-items:center;gap:8px}
+.mk-lbl{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted)}
+.mk-dots{display:flex;gap:6px}
+.mk-dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--border2);background:transparent;transition:.3s all}
+.mk-dot.on{background:var(--err);border-color:var(--err);box-shadow:0 0 8px var(--err)}
+
+/* ════════════════════════════════
+   GRID
+════════════════════════════════ */
+.grid-wrap{display:flex;justify-content:flex-start}
+.grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:3px;
+  background:var(--border2);border:3px solid var(--border2);
+  border-radius:var(--r);overflow:hidden;
+  box-shadow:0 12px 50px rgba(0,0,0,.55),0 0 0 1px rgba(201,169,110,.08);
+}
+.box{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.cell{
+  width:var(--cs);height:var(--cs);
+  background:var(--surface);display:flex;align-items:center;justify-content:center;
+  position:relative;transition:background .08s;
+  user-select:none;-webkit-tap-highlight-color:transparent;cursor:pointer;
+}
+.cell:hover:not(.given){background:var(--surface2)}
+.cell.grp{background:var(--hi-group)}
+.cell.same{background:var(--hi-same)}
+.cell.sel{background:var(--hi-sel)}
+.cell.wrong{background:var(--err-bg)}
+.cell.sel.wrong{background:rgba(255,82,82,.18)}
+@keyframes hintPop{0%{background:rgba(62,207,184,.4);transform:scale(1.08)}100%{background:var(--surface);transform:scale(1)}}
+.cell.hint-anim{animation:hintPop .45s ease forwards}
+.cell-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:calc(var(--cs)*.44);font-weight:700;line-height:1;pointer-events:none;
+}
+.cell.given .cell-num{color:var(--given)}
+.cell:not(.given) .cell-num{color:var(--placed)}
+.cell.wrong .cell-num{color:var(--err)}
+.cell.is-hint .cell-num{color:var(--hint)}
+.cell-notes{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(3,1fr);width:88%;height:88%;pointer-events:none;
+}
+.nd{
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;
+  font-size:calc(var(--cs)*.2);color:var(--note);line-height:1;transition:color .1s;
+}
+.nd.hi{color:var(--note-hi)}
+
+/* ════════════════════════════════
+   LEFT — SECTION LABEL
+════════════════════════════════ */
+.sec-lbl{
+  font-size:9.5px;text-transform:uppercase;letter-spacing:1.2px;
+  color:var(--text-muted);margin-bottom:-6px;
+}
+
+/* ════════════════════════════════
+   LEFT — CONTROLS (vertical stack)
+════════════════════════════════ */
+.controls{
+  display:flex;flex-direction:column;gap:6px;width:100%;
+}
+.ctrl{
+  width:100%;display:flex;flex-direction:row;
+  align-items:center;gap:10px;
+  padding:11px 14px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);color:var(--text-dim);transition:.15s;
+}
+.ctrl:hover{border-color:var(--border2);color:var(--text);background:var(--surface2)}
+.ctrl.active{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
+.ctrl-ic{font-size:16px;line-height:1;width:20px;text-align:center;flex-shrink:0}
+.ctrl-lb{font-size:12px;font-weight:500;letter-spacing:.2px}
+
+/* ════════════════════════════════
+   LEFT — NUMPAD (3×3 grid)
+════════════════════════════════ */
+.numpad{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(3,1fr);
+  gap:6px;width:100%;
+}
+.nb{
+  aspect-ratio:1;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);color:var(--text);
+  font-family:'JetBrains Mono',monospace;
+  font-size:clamp(16px,2.5vw,22px);font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:2px;transition:.12s;
+}
+.nb:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
+.nb:active{transform:scale(.93)}
+.nb.done{opacity:.2;pointer-events:none}
+.nb-cnt{
+  font-size:9px;color:var(--text-muted);
+  font-weight:400;font-family:'Outfit',sans-serif;line-height:1;
+}
+
+/* ════════════════════════════════
+   DAILY BADGE
+════════════════════════════════ */
+.daily-badge{
+  font-size:10px;text-transform:uppercase;letter-spacing:.8px;
+  color:var(--warn);background:rgba(255,171,82,.1);
+  border:1px solid rgba(255,171,82,.25);
+  padding:2px 7px;border-radius:20px;margin-left:8px;vertical-align:middle;
+}
+
+/* ════════════════════════════════
+   MODALS
+════════════════════════════════ */
+.overlay{
+  position:fixed;inset:0;background:rgba(16,14,11,.88);
+  display:flex;align-items:center;justify-content:center;
+  z-index:100;backdrop-filter:blur(10px);
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.overlay.show{opacity:1;pointer-events:all}
+.modal{
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:16px;padding:30px 26px;width:min(370px,92vw);
+  text-align:center;transform:translateY(18px) scale(.96);
+  transition:transform .25s;box-shadow:0 28px 80px rgba(0,0,0,.65);
+}
+.overlay.show .modal{transform:none}
+.m-icon{font-size:44px;margin-bottom:10px;display:block}
+.m-title{font-family:'Fraunces',serif;font-size:26px;font-weight:700;color:var(--text);margin-bottom:6px;font-optical-sizing:auto}
+.m-sub{font-size:13.5px;color:var(--text-dim);margin-bottom:22px;line-height:1.55}
+.m-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:22px}
+.m-stat{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:12px 6px}
+.m-sv{font-family:'JetBrains Mono',monospace;font-size:19px;font-weight:700;color:var(--accent);display:block;margin-bottom:2px}
+.m-sl{font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted)}
+.m-btns{display:flex;flex-direction:column;gap:9px}
+.btn-p{width:100%;padding:13px;background:var(--accent);border:none;border-radius:var(--r);color:#fff;font-size:13.5px;font-weight:600;transition:.15s;letter-spacing:.3px}
+.btn-p:hover{opacity:.86;transform:translateY(-1px)}
+.btn-s{width:100%;padding:12px;background:transparent;border:1px solid var(--border2);border-radius:var(--r);color:var(--text-dim);font-size:13.5px;font-weight:500;transition:.15s}
+.btn-s:hover{border-color:var(--text-dim);color:var(--text)}
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.diff-opt{padding:12px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);cursor:pointer;text-align:left;transition:.15s;color:var(--text-dim)}
+.diff-opt:hover{border-color:var(--border2);color:var(--text)}
+.diff-opt.sel{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
+.diff-opt-n{font-size:13.5px;font-weight:600;display:block;margin-bottom:1px}
+.diff-opt-h{font-size:10.5px;opacity:.65}
+
+/* ════════════════════════════════
+   CONFETTI
+════════════════════════════════ */
+@keyframes fall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(105vh) rotate(720deg);opacity:0}}
+.cp{position:fixed;width:7px;height:7px;border-radius:2px;animation:fall linear forwards;z-index:200;pointer-events:none}
+
+/* ════════════════════════════════
+   MOBILE — stacked layout
+════════════════════════════════ */
+@media(max-width:620px){
+  :root{--cs:clamp(28px, calc((100vw - 44px) / 9), 46px)}
+  .app{padding:0 12px 28px}
+  .logo{font-size:21px}
+  .body{flex-direction:column;gap:12px;padding-top:12px}
+  /* on mobile: right col comes first (grid on top), left col below */
+  .left{width:100%;order:2;gap:10px}
+  .right{width:100%;order:1}
+  /* game info row */
+  .game-info{padding:2px 0 0}
+  #timerDisplay{font-size:19px}
+  /* controls go horizontal again on mobile */
+  .controls{flex-direction:row;gap:6px}
+  .ctrl{flex-direction:column;align-items:center;gap:3px;padding:9px 4px;flex:1}
+  .ctrl-ic{font-size:15px;width:auto}
+  .ctrl-lb{font-size:9px;letter-spacing:.3px}
+  /* numpad goes back to 9-across on mobile */
+  .numpad{grid-template-columns:repeat(9,1fr);grid-template-rows:1fr;gap:4px}
+  .nb{aspect-ratio:1;font-size:clamp(12px,3.8vw,18px);border-radius:var(--r-sm)}
+  .nb-cnt{display:none}
+  .sec-lbl{display:none}
+}
+
+/* ════════════════════════════════
+   SMALL PHONES
+════════════════════════════════ */
+@media(max-width:360px){
+  :root{--cs:clamp(26px, calc((100vw - 38px) / 9), 38px)}
+  .app{padding:0 8px 20px}
+  .logo{font-size:19px}
+  .diff-tab{font-size:10px;letter-spacing:.2px}
+}
+
+/* ════════════════════════════════
+   BLOG SECTION
+════════════════════════════════ */
+.blog{width:100%;max-width:900px;margin:0 auto;padding:52px 20px 64px;border-top:1px solid var(--border)}
+.blog-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:28px;gap:12px;flex-wrap:wrap}
+.blog-title{font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:700;color:var(--text);font-optical-sizing:auto;letter-spacing:-.3px}
+.blog-title span{color:var(--accent)}
+.blog-see-all{font-size:12px;color:var(--accent);font-weight:500;letter-spacing:.3px;display:flex;align-items:center;gap:4px;opacity:.8;transition:.15s;white-space:nowrap;background:none;border:none;cursor:pointer;padding:0}
+.blog-see-all:hover{opacity:1}
+/* featured row */
+.blog-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+.blog-row .card:first-child{grid-column:1/3}
+/* card */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color .18s,transform .18s,box-shadow .18s;display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.card:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.card-img{width:100%;aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;font-size:52px;flex-shrink:0;position:relative;overflow:hidden}
+.blog-row .card:first-child .card-img{aspect-ratio:16/6}
+.card-body{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column;gap:8px}
+.card-tag{font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:1px;padding:3px 8px;border-radius:20px;display:inline-block;width:fit-content}
+.tag-strategy{background:rgba(201,169,110,.12);color:var(--accent)}
+.tag-beginner{background:rgba(62,207,184,.12);color:var(--hint)}
+.tag-tips{background:rgba(255,171,82,.12);color:var(--warn)}
+.tag-history{background:rgba(167,139,250,.12);color:#a78bfa}
+.tag-advanced{background:rgba(255,82,82,.12);color:var(--err)}
+.card-headline{font-family:'Fraunces',Georgia,serif;font-size:15px;font-weight:700;color:var(--text);line-height:1.35;font-optical-sizing:auto}
+.blog-row .card:first-child .card-headline{font-size:19px}
+.card-excerpt{font-size:12.5px;color:var(--text-dim);line-height:1.6;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-meta{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--text-muted);margin-top:4px}
+.card-meta-dot{width:3px;height:3px;border-radius:50%;background:var(--text-muted)}
+/* small cards */
+.blog-small{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card-sm{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;cursor:pointer;transition:border-color .18s,transform .18s;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit}
+.card-sm:hover{border-color:var(--border2);transform:translateY(-2px)}
+.card-sm-ic{font-size:28px;line-height:1}
+.card-sm-title{font-size:13px;font-weight:600;color:var(--text);line-height:1.4}
+.card-sm-sub{font-size:11.5px;color:var(--text-dim);line-height:1.5}
+.card-sm-link{font-size:11px;color:var(--accent);font-weight:500;margin-top:auto;display:flex;align-items:center;gap:3px}
+/* divider */
+.blog-divider{width:100%;height:1px;background:var(--border);margin:28px 0}
+/* how to play strip */
+.how-strip{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:26px 30px;display:flex;align-items:flex-start;gap:32px;flex-wrap:wrap}
+.how-left{flex:1;min-width:220px}
+.how-strip-title{font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:var(--text);margin-bottom:14px;font-optical-sizing:auto}
+.how-strip-title span{color:var(--accent)}
+.how-steps{display:flex;flex-direction:column;gap:12px}
+.how-step{display:flex;align-items:flex-start;gap:12px}
+.step-num{width:22px;height:22px;border-radius:50%;background:var(--accent-dim,rgba(201,169,110,.13));border:1px solid rgba(201,169,110,.3);color:var(--accent);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-text{font-size:12.5px;color:var(--text-dim);line-height:1.6}
+.step-text strong{color:var(--text);font-weight:600}
+.how-img{font-size:80px;line-height:1;flex-shrink:0;align-self:center;opacity:.8}
+/* image bg colours */
+.img-blue{background:linear-gradient(135deg,#0f1e3a,#162040)}
+.img-teal{background:linear-gradient(135deg,#0a2420,#0e2c28)}
+.img-amber{background:linear-gradient(135deg,#261a06,#2e2008)}
+.img-purple{background:linear-gradient(135deg,#1a1030,#1e1438)}
+.img-red{background:linear-gradient(135deg,#2a0a0a,#300c0c)}
+/* blog responsive */
+@media(max-width:700px){
+  .blog{padding:36px 14px 48px}
+  .blog-row{grid-template-columns:1fr;gap:10px}
+  .blog-row .card:first-child{grid-column:1}
+  .blog-small{grid-template-columns:1fr 1fr;gap:10px}
+  .how-strip{padding:18px 20px;gap:16px}
+  .how-img{display:none}
+}
+@media(max-width:420px){
+  .blog-small{grid-template-columns:1fr}
+}
+
+/* ── SITE FOOTER ── */
+.site-footer{border-top:1px solid var(--border);margin-top:0;padding:36px 20px}
+.site-footer .fi{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between}
+.site-footer .fb p{font-size:12.5px;color:var(--text-muted);line-height:1.6;max-width:220px;margin-top:8px}
+.site-footer .fc h4{font-size:11px;text-transform:uppercase;letter-spacing:1.1px;color:var(--text-muted);margin-bottom:12px}
+.site-footer .fc a{display:block;font-size:13px;color:var(--text-dim);margin-bottom:7px;text-decoration:none;transition:.15s}
+.site-footer .fc a:hover{color:var(--text)}
+.site-footer .fb-btm{max-width:900px;margin:24px auto 0;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.site-footer .fb-btm p{font-size:11.5px;color:var(--text-muted)}
+@media(max-width:480px){.site-footer .fi{gap:20px}.site-footer .fc{min-width:120px}}
+
+
+/* ── AD SLOTS ── */
+.ad-slot{width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:transparent}
+.ad-slot:empty{display:none}
+.ad-leaderboard:has(.ad-slot:empty){display:none}
+.ad-between:has(.ad-slot:empty){display:none}
+.ad-rectangle:has(.ad-slot:empty){display:none}
+.ad-inarticle:has(.ad-slot:empty){display:none}
+.ad-listing:has(.ad-slot:empty){display:none}
+.ad-sidebar:has(.ad-slot:empty){display:none}
+.ad-slot ins{display:block!important}
+/* Leaderboard: below nav, above game/content */
+.ad-leaderboard{width:100%;max-width:900px;margin:10px auto 0;padding:0 20px}
+.ad-leaderboard .ad-slot{}
+/* Rectangle: inside left panel on desktop, hidden on mobile */
+.ad-rectangle{width:100%}
+.ad-rectangle .ad-slot{}
+@media(max-width:620px){.ad-rectangle{display:none}}
+/* Between game and blog */
+.ad-between{width:100%;max-width:900px;margin:8px auto;padding:0 20px}
+.ad-between .ad-slot{}
+/* Article sidebar ad */
+.ad-sidebar{margin-top:14px}
+.ad-sidebar .ad-slot{}
+/* In-article ad (between sections) */
+.ad-inarticle{width:100%;margin:28px 0}
+.ad-inarticle .ad-slot{}
+/* Articles listing page banner */
+.ad-listing{width:100%;margin:0 0 28px}
+.ad-listing .ad-slot{}
+</style>
+
+<!-- AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="app">
+
+  <header>
+    <div class="logo">Sudoku<em style="font-style:normal;color:var(--accent)">Daily</em> <span id="dailyBadge" class="daily-badge" style="display:none">Daily</span></div>
+    <div class="hdr-right">
+      <button id="newBtn" style="padding:7px 16px;background:var(--accent);border:none;border-radius:var(--r-sm);color:#fff;font-size:13px;font-weight:600;letter-spacing:.2px;cursor:pointer;transition:.15s;opacity:1" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">New Game</button>
+    </div>
+  </header>
+
+  <div class="diff-tabs">
+    <button class="diff-tab active" data-d="easy">Easy</button>
+    <button class="diff-tab" data-d="medium">Medium</button>
+    <button class="diff-tab" data-d="hard">Hard</button>
+    <button class="diff-tab" data-d="expert">Expert</button>
+  </div>
+
+  <!-- TWO-COLUMN BODY -->
+  <div class="body">
+
+    <!-- LEFT: numpad + controls -->
+    <div class="left">
+      <span class="sec-lbl">Actions</span>
+      <div class="controls">
+        <button class="ctrl" id="undoBtn"><span class="ctrl-ic">↩</span><span class="ctrl-lb">Undo</span></button>
+        <button class="ctrl" id="eraseBtn"><span class="ctrl-ic">⌫</span><span class="ctrl-lb">Erase</span></button>
+        <button class="ctrl" id="notesBtn"><span class="ctrl-ic">✏</span><span class="ctrl-lb">Notes</span></button>
+        <button class="ctrl" id="hintBtn"><span class="ctrl-ic">💡</span><span class="ctrl-lb" id="hintLbl">Hint (3)</span></button>
+      </div>
+
+      <span class="sec-lbl">Numbers</span>
+      <div class="numpad" id="numpad"></div>
+    </div>
+
+    <!-- RIGHT: info + grid -->
+    <div class="right">
+      <div class="game-info">
+        <div class="ti-wrap">
+          <span class="ti-lbl">Time</span>
+          <span id="timerDisplay">00:00</span>
+          <button id="pauseBtn" title="Pause / Resume">⏸</button>
+        </div>
+        <div class="mk-wrap">
+          <span class="mk-lbl">Mistakes</span>
+          <div class="mk-dots">
+            <div class="mk-dot" id="d0"></div>
+            <div class="mk-dot" id="d1"></div>
+            <div class="mk-dot" id="d2"></div>
+          </div>
+        </div>
+      </div>
+      <div class="grid-wrap"><div id="grid" class="grid"></div></div>
+    </div>
+
+  </div><!-- .body -->
+</div><!-- .app -->
+
+<!-- PAUSE -->
+<div class="overlay" id="pauseOv">
+  <div class="modal">
+    <span class="m-icon">⏸</span>
+    <div class="m-title">Paused</div>
+    <div class="m-sub">Your progress is safe.</div>
+    <div class="m-btns"><button class="btn-p" id="resumeBtn">Resume</button></div>
+  </div>
+</div>
+
+<!-- NEW GAME -->
+<div class="overlay" id="newOv">
+  <div class="modal">
+    <div class="m-title">New Game</div>
+    <div class="m-sub">Choose a difficulty level</div>
+    <div class="diff-grid">
+      <button class="diff-opt" data-d="easy"><span class="diff-opt-n">Easy</span><span class="diff-opt-h">46 clues</span></button>
+      <button class="diff-opt sel" data-d="medium"><span class="diff-opt-n">Medium</span><span class="diff-opt-h">36 clues</span></button>
+      <button class="diff-opt" data-d="hard"><span class="diff-opt-n">Hard</span><span class="diff-opt-h">30 clues</span></button>
+      <button class="diff-opt" data-d="expert"><span class="diff-opt-n">Expert</span><span class="diff-opt-h">25 clues</span></button>
+    </div>
+    <div class="m-btns">
+      <button class="btn-p" id="startBtn">Start Game</button>
+      <button class="btn-s" id="cancelBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- WIN -->
+<div class="overlay" id="winOv">
+  <div class="modal">
+    <span class="m-icon">🏆</span>
+    <div class="m-title">Puzzle Solved!</div>
+    <div class="m-sub" id="winSub">Outstanding!</div>
+    <div class="m-stats">
+      <div class="m-stat"><span class="m-sv" id="wTime">-</span><span class="m-sl">Time</span></div>
+      <div class="m-stat"><span class="m-sv" id="wMist">-</span><span class="m-sl">Mistakes</span></div>
+      <div class="m-stat"><span class="m-sv" id="wHint">-</span><span class="m-sl">Hints</span></div>
+    </div>
+    <div class="m-btns"><button class="btn-p" id="winNew">Play Again</button></div>
+  </div>
+</div>
+
+<!-- LOSE -->
+<div class="overlay" id="loseOv">
+  <div class="modal">
+    <span class="m-icon">💔</span>
+    <div class="m-title">Game Over</div>
+    <div class="m-sub">3 mistakes made. Don't give up!</div>
+    <div class="m-btns">
+      <button class="btn-p" id="loseNew">Try Again</button>
+      <button class="btn-s" id="loseSolve">Reveal Solution</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// RNG
+// ═══════════════════════════════════════════
+function mkRng(seed){
+  let s=(seed^0xdeadbeef)>>>0;
+  return()=>{s^=s<<13;s^=s>>17;s^=s<<5;return(s>>>0)/4294967296};
+}
+function dailySeed(){const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
+
+// ═══════════════════════════════════════════
+// SUDOKU LOGIC
+// ═══════════════════════════════════════════
+function shuffle(a,rng){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function canPlace(b,r,c,n){
+  for(let i=0;i<9;i++){if(b[r][i]===n||b[i][c]===n)return false}
+  const br=Math.floor(r/3)*3,bc=Math.floor(c/3)*3;
+  for(let rr=br;rr<br+3;rr++)for(let cc=bc;cc<bc+3;cc++)if(b[rr][cc]===n)return false;
+  return true;
+}
+function findEmpty(b){for(let r=0;r<9;r++)for(let c=0;c<9;c++)if(!b[r][c])return[r,c];return null}
+function fill(b,rng){
+  const e=findEmpty(b);if(!e)return true;
+  const[r,c]=e;
+  for(const n of shuffle([1,2,3,4,5,6,7,8,9],rng)){
+    if(canPlace(b,r,c,n)){b[r][c]=n;if(fill(b,rng))return true;b[r][c]=0}
+  }
+  return false;
+}
+function makeSolved(rng){const b=Array.from({length:9},()=>Array(9).fill(0));fill(b,rng);return b}
+function makePuzzle(sol,diff,rng){
+  const clues={easy:46,medium:36,hard:30,expert:25};
+  const remove=81-(clues[diff]||36);
+  const p=sol.map(r=>[...r]);
+  const pos=shuffle(Array.from({length:81},(_,i)=>[Math.floor(i/9),i%9]),rng);
+  for(let i=0;i<remove;i++){const[r,c]=pos[i];p[r][c]=0}
+  return p;
+}
+
+// ═══════════════════════════════════════════
+// GAME STATE
+// ═══════════════════════════════════════════
+const G={
+  sol:[],puz:[],board:[],notes:[],
+  sel:null,mistakes:0,history:[],
+  notesMode:false,timer:0,interval:null,
+  paused:false,diff:'medium',
+  hintsLeft:3,hintsUsed:0,hintCells:new Set(),
+  done:false,lost:false,isDaily:false,
+  counts:Array(10).fill(0)
+};
+
+function startGame(diff,seed=null){
+  clearInterval(G.interval);
+  const rng=mkRng(seed!=null?seed:Math.floor(Math.random()*9999999));
+  G.sol=makeSolved(rng);G.puz=makePuzzle(G.sol,diff,rng);
+  G.board=G.puz.map(r=>[...r]);
+  G.notes=Array.from({length:9},()=>Array.from({length:9},()=>new Set()));
+  G.sel=null;G.mistakes=0;G.history=[];
+  G.notesMode=false;G.timer=0;G.paused=false;
+  G.diff=diff;G.hintsLeft=3;G.hintsUsed=0;
+  G.hintCells=new Set();G.done=false;G.lost=false;
+  G.isDaily=seed!=null;
+  updateCounts();startTimer();renderAll();syncDiffTabs();
+  document.getElementById('dailyBadge').style.display=G.isDaily?'':'none';
+  document.getElementById('notesBtn').classList.remove('active');
+}
+
+function updateCounts(){
+  const c=Array(10).fill(0);
+  for(let r=0;r<9;r++)for(let cc=0;cc<9;cc++)if(G.board[r][cc])c[G.board[r][cc]]++;
+  G.counts=c;
+}
+
+function startTimer(){
+  clearInterval(G.interval);
+  G.interval=setInterval(()=>{if(!G.paused&&!G.done&&!G.lost){G.timer++;renderTimer()}},1000);
+}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+
+// ═══════════════════════════════════════════
+// ACTIONS
+// ═══════════════════════════════════════════
+function select(r,c){if(G.done||G.lost||G.paused)return;G.sel={r,c};renderGrid()}
+
+function place(n){
+  if(!G.sel||G.done||G.lost)return;
+  const{r,c}=G.sel;if(G.puz[r][c])return;
+  if(G.notesMode){
+    const ns=G.notes[r][c];
+    G.history.push({type:'note',r,c,pn:new Set(ns),pv:G.board[r][c]});
+    ns.has(n)?ns.delete(n):ns.add(n);
+    renderGrid();return;
+  }
+  const pv=G.board[r][c],pn=new Set(G.notes[r][c]);
+  G.board[r][c]=n;G.notes[r][c].clear();
+  if(n)clearNotes(r,c,n);
+  G.history.push({type:'place',r,c,v:n,pv,pn});
+  if(n&&n!==G.sol[r][c]){
+    G.mistakes++;
+    if(G.mistakes>=3){G.lost=true;clearInterval(G.interval);setTimeout(()=>showOv('loseOv'),500)}
+    renderMistakes();
+  }
+  updateCounts();
+  if(!G.lost&&isComplete()){G.done=true;clearInterval(G.interval);setTimeout(()=>showWin(),500)}
+  renderGrid();renderNumpad();
+}
+
+function clearNotes(row,col,n){
+  for(let i=0;i<9;i++){G.notes[row][i].delete(n);G.notes[i][col].delete(n)}
+  const br=Math.floor(row/3)*3,bc=Math.floor(col/3)*3;
+  for(let r=br;r<br+3;r++)for(let c=bc;c<bc+3;c++)G.notes[r][c].delete(n);
+}
+
+function erase(){
+  if(!G.sel||G.done||G.lost)return;
+  const{r,c}=G.sel;if(G.puz[r][c])return;
+  G.history.push({type:'erase',r,c,pv:G.board[r][c],pn:new Set(G.notes[r][c])});
+  G.board[r][c]=0;G.notes[r][c].clear();
+  updateCounts();renderGrid();renderNumpad();
+}
+
+function undo(){
+  if(!G.history.length||G.done||G.lost)return;
+  const h=G.history.pop();
+  G.board[h.r][h.c]=h.pv;G.notes[h.r][h.c]=h.pn;
+  updateCounts();renderGrid();renderNumpad();
+}
+
+function hint(){
+  if(G.hintsLeft<=0||G.done||G.lost)return;
+  const cells=[];
+  for(let r=0;r<9;r++)for(let c=0;c<9;c++)if(G.board[r][c]!==G.sol[r][c])cells.push({r,c});
+  if(!cells.length)return;
+  let t=G.sel?cells.find(e=>e.r===G.sel.r&&e.c===G.sel.c):null;
+  if(!t)t=cells[Math.floor(Math.random()*cells.length)];
+  const{r,c}=t;
+  G.board[r][c]=G.sol[r][c];G.notes[r][c].clear();
+  clearNotes(r,c,G.sol[r][c]);
+  G.hintCells.add(`${r},${c}`);
+  G.hintsLeft--;G.hintsUsed++;
+  updateCounts();renderGrid();renderNumpad();updateHintBtn();
+  const el=getCell(r,c);
+  if(el){el.classList.add('hint-anim');setTimeout(()=>el.classList.remove('hint-anim'),500)}
+  if(isComplete()){G.done=true;clearInterval(G.interval);setTimeout(()=>showWin(),600)}
+}
+
+function isComplete(){for(let r=0;r<9;r++)for(let c=0;c<9;c++)if(G.board[r][c]!==G.sol[r][c])return false;return true}
+function toggleNotes(){G.notesMode=!G.notesMode;document.getElementById('notesBtn').classList.toggle('active',G.notesMode)}
+function togglePause(){
+  if(G.done||G.lost)return;
+  G.paused=!G.paused;
+  document.getElementById('pauseBtn').textContent=G.paused?'▶':'⏸';
+  G.paused?showOv('pauseOv'):hideOv('pauseOv');
+}
+
+// ═══════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════
+function renderAll(){renderGrid();renderTimer();renderMistakes();renderNumpad();updateHintBtn()}
+
+function buildGrid(){
+  const g=document.getElementById('grid');g.innerHTML='';
+  for(let box=0;box<9;box++){
+    const bEl=document.createElement('div');bEl.className='box';
+    const br=Math.floor(box/3),bc=box%3;
+    for(let ci=0;ci<9;ci++){
+      const cr=Math.floor(ci/3),cc=ci%3;
+      const r=br*3+cr,c=bc*3+cc;
+      const el=document.createElement('div');
+      el.className='cell';el.dataset.r=r;el.dataset.c=c;
+      el.addEventListener('click',()=>select(r,c));
+      bEl.appendChild(el);
+    }
+    g.appendChild(bEl);
+  }
+}
+
+function getCell(r,c){return document.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`)}
+function sameBox(r1,c1,r2,c2){return Math.floor(r1/3)===Math.floor(r2/3)&&Math.floor(c1/3)===Math.floor(c2/3)}
+
+function renderGrid(){
+  const g=document.getElementById('grid');if(!g.children.length)buildGrid();
+  const sel=G.sel,selNum=sel?G.board[sel.r][sel.c]:0;
+  for(let r=0;r<9;r++){
+    for(let c=0;c<9;c++){
+      const el=getCell(r,c);if(!el)continue;
+      const v=G.board[r][c],given=!!G.puz[r][c];
+      const isSel=sel&&sel.r===r&&sel.c===c;
+      const inGrp=sel&&!isSel&&(sel.r===r||sel.c===c||sameBox(sel.r,sel.c,r,c));
+      const isSame=!isSel&&selNum&&v===selNum;
+      const wrong=v&&!given&&v!==G.sol[r][c];
+      const isHint=G.hintCells.has(`${r},${c}`);
+      el.className='cell';
+      if(given)el.classList.add('given');
+      if(isHint&&!given)el.classList.add('is-hint');
+      if(isSel)el.classList.add('sel');
+      else if(isSame)el.classList.add('same');
+      else if(inGrp)el.classList.add('grp');
+      if(wrong)el.classList.add('wrong');
+      if(v){
+        el.innerHTML=`<span class="cell-num">${v}</span>`;
+      } else {
+        const ns=G.notes[r][c];
+        if(ns.size){
+          let h='<div class="cell-notes">';
+          for(let n=1;n<=9;n++){
+            const hasN=ns.has(n),hiNote=hasN&&selNum&&n===selNum;
+            h+=`<span class="nd${hiNote?' hi':''}">${hasN?n:''}</span>`;
+          }
+          h+='</div>';el.innerHTML=h;
+        } else {el.innerHTML=''}
+      }
+    }
+  }
+}
+
+function renderTimer(){document.getElementById('timerDisplay').textContent=fmt(G.timer)}
+function renderMistakes(){for(let i=0;i<3;i++)document.getElementById(`d${i}`).classList.toggle('on',i<G.mistakes)}
+
+function renderNumpad(){
+  const np=document.getElementById('numpad');np.innerHTML='';
+  for(let n=1;n<=9;n++){
+    const b=document.createElement('button');b.className='nb';b.dataset.n=n;
+    const rem=9-(G.counts[n]||0);
+    b.innerHTML=`${n}${rem>0?`<span class="nb-cnt">${rem}</span>`:''}`;
+    if(rem<=0)b.classList.add('done');
+    b.addEventListener('click',()=>place(n));
+    np.appendChild(b);
+  }
+}
+
+function updateHintBtn(){
+  document.getElementById('hintLbl').textContent=`Hint (${G.hintsLeft})`;
+  document.getElementById('hintBtn').style.opacity=G.hintsLeft>0?'1':'.35';
+}
+function syncDiffTabs(){document.querySelectorAll('.diff-tab').forEach(b=>b.classList.toggle('active',b.dataset.d===G.diff))}
+
+// ═══════════════════════════════════════════
+// MODALS
+// ═══════════════════════════════════════════
+function showOv(id){document.getElementById(id).classList.add('show')}
+function hideOv(id){document.getElementById(id).classList.remove('show')}
+
+function showWin(){
+  document.getElementById('wTime').textContent=fmt(G.timer);
+  document.getElementById('wMist').textContent=G.mistakes;
+  document.getElementById('wHint').textContent=G.hintsUsed;
+  const msgs={easy:'Warmed up nicely!',medium:'Great solving!',hard:'Impressive work!',expert:'Legendary! 🏆'};
+  document.getElementById('winSub').textContent=msgs[G.diff]||'Well done!';
+  showOv('winOv');confetti();
+}
+
+function confetti(){
+  const cols=['#c9a96e','#3ecfb8','#ffab52','#ff5252','#a78bfa','#f472b6'];
+  for(let i=0;i<65;i++){
+    setTimeout(()=>{
+      const p=document.createElement('div');p.className='cp';
+      p.style.left=Math.random()*100+'vw';p.style.top='-12px';
+      p.style.background=cols[Math.floor(Math.random()*cols.length)];
+      p.style.animationDuration=(1.4+Math.random()*2.2)+'s';
+      p.style.animationDelay=(Math.random()*.4)+'s';
+      p.style.borderRadius=Math.random()>.5?'50%':'2px';
+      document.body.appendChild(p);setTimeout(()=>p.remove(),4000);
+    },i*25);
+  }
+}
+
+// ═══════════════════════════════════════════
+// NEW GAME
+// ═══════════════════════════════════════════
+let pendingDiff='medium';
+function openNewModal(diff){
+  pendingDiff=diff||G.diff;
+  document.querySelectorAll('.diff-opt').forEach(b=>b.classList.toggle('sel',b.dataset.d===pendingDiff));
+  showOv('newOv');
+}
+document.querySelectorAll('.diff-opt').forEach(b=>b.addEventListener('click',()=>{
+  pendingDiff=b.dataset.d;
+  document.querySelectorAll('.diff-opt').forEach(x=>x.classList.toggle('sel',x===b));
+}));
+document.getElementById('startBtn').addEventListener('click',()=>{hideOv('newOv');startGame(pendingDiff)});
+document.getElementById('cancelBtn').addEventListener('click',()=>hideOv('newOv'));
+
+// ═══════════════════════════════════════════
+// EVENTS
+// ═══════════════════════════════════════════
+document.querySelectorAll('.diff-tab').forEach(b=>b.addEventListener('click',()=>openNewModal(b.dataset.d)));
+document.getElementById('newBtn').addEventListener('click',()=>openNewModal(G.diff));
+const _db=document.getElementById('dailyBtn');if(_db)_db.addEventListener('click',()=>{hideOv('newOv');startGame('medium',dailySeed())});
+document.getElementById('pauseBtn').addEventListener('click',togglePause);
+document.getElementById('resumeBtn').addEventListener('click',()=>{G.paused=false;document.getElementById('pauseBtn').textContent='⏸';hideOv('pauseOv')});
+document.getElementById('undoBtn').addEventListener('click',undo);
+document.getElementById('eraseBtn').addEventListener('click',erase);
+document.getElementById('notesBtn').addEventListener('click',toggleNotes);
+document.getElementById('hintBtn').addEventListener('click',hint);
+document.getElementById('winNew').addEventListener('click',()=>{hideOv('winOv');openNewModal(G.diff)});
+document.getElementById('loseNew').addEventListener('click',()=>{hideOv('loseOv');openNewModal(G.diff)});
+document.getElementById('loseSolve').addEventListener('click',()=>{
+  hideOv('loseOv');
+  for(let r=0;r<9;r++)for(let c=0;c<9;c++)G.board[r][c]=G.sol[r][c];
+  updateCounts();renderGrid();
+  // Grey out every numpad button and action control
+  document.querySelectorAll('.nb').forEach(b=>{b.classList.add('done')});
+  document.querySelectorAll('.ctrl').forEach(b=>{b.style.opacity='.3';b.style.pointerEvents='none'});
+});
+
+document.addEventListener('keydown',e=>{
+  if(G.done||G.lost||G.paused)return;
+  if(e.key>='1'&&e.key<='9'){place(parseInt(e.key));return}
+  if(e.key==='0'||e.key==='Backspace'||e.key==='Delete'){erase();return}
+  if((e.key==='z'||e.key==='Z')&&(e.ctrlKey||e.metaKey)){undo();e.preventDefault();return}
+  if(e.key==='n'||e.key==='p'){toggleNotes();return}
+  if(e.key==='h'){hint();return}
+  if(e.key==='Escape'){togglePause();return}
+  const moves={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]};
+  if(moves[e.key]){
+    e.preventDefault();
+    if(!G.sel){select(4,4);return}
+    const[dr,dc]=moves[e.key];
+    select(Math.max(0,Math.min(8,G.sel.r+dr)),Math.max(0,Math.min(8,G.sel.c+dc)));
+  }
+});
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+buildGrid();
+startGame('medium');
+</script>
+
+
+<!-- ════════════════════════════════
+     BLOG SECTION
+════════════════════════════════ -->
+<section class="blog">
+
+  <!-- ── FEATURED ARTICLES ── -->
+  <div class="blog-header">
+    <h2 class="blog-title">Sudoku <span>Guides &amp; Tips</span></h2>
+    <a href="sudoku-guides-and-tips.html" class="blog-see-all" style="text-decoration:none">See all articles →</a>
+  </div>
+
+  <div class="blog-row">
+    <a href="sudoku-solving-techniques.html" class="card">
+      <div class="card-img img-blue">🧠</div>
+      <div class="card-body">
+        <span class="card-tag tag-strategy">Strategy</span>
+        <h3 class="card-headline">The 5 Core Sudoku Techniques Every Solver Needs to Know</h3>
+        <p class="card-excerpt">From naked singles to hidden pairs — these five methods cover 90% of puzzles you'll ever encounter. Master them and you'll rarely need to guess.</p>
+        <div class="card-meta"><span>8 min read</span><span class="card-meta-dot"></span><span>All levels</span></div>
+      </div>
+    </a>
+    <a href="how-to-solve-sudoku-for-beginners.html" class="card">
+      <div class="card-img img-teal">🔢</div>
+      <div class="card-body">
+        <span class="card-tag tag-beginner">Beginner</span>
+        <h3 class="card-headline">How to Solve Sudoku: A Complete Beginner's Guide</h3>
+        <p class="card-excerpt">Never played before? Start here. We walk you through the rules, the grid, and your very first solve — step by step.</p>
+        <div class="card-meta"><span>5 min read</span></div>
+      </div>
+    </a>
+  </div>
+
+  <div class="blog-row" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:0">
+    <a href="how-to-solve-sudoku-faster.html" class="card">
+      <div class="card-img img-amber" style="aspect-ratio:16/8">⚡</div>
+      <div class="card-body">
+        <span class="card-tag tag-tips">Tips</span>
+        <h3 class="card-headline">How to Solve Sudoku Faster — 7 Speed Tricks</h3>
+        <p class="card-excerpt">Competing on leaderboards? These habits can cut your solve time by 30% or more.</p>
+        <div class="card-meta"><span>4 min read</span></div>
+      </div>
+    </a>
+    <a href="history-of-sudoku.html" class="card">
+      <div class="card-img img-purple" style="aspect-ratio:16/8">🏛️</div>
+      <div class="card-body">
+        <span class="card-tag tag-history">History</span>
+        <h3 class="card-headline">The Surprising Origin of Sudoku (It's Not Japanese)</h3>
+        <p class="card-excerpt">Most people assume Sudoku is a Japanese invention. The real story starts in 18th-century Switzerland.</p>
+        <div class="card-meta"><span>6 min read</span></div>
+      </div>
+    </a>
+    <a href="advanced-sudoku-strategies.html" class="card">
+      <div class="card-img img-red" style="aspect-ratio:16/8">🎯</div>
+      <div class="card-body">
+        <span class="card-tag tag-advanced">Advanced</span>
+        <h3 class="card-headline">X-Wing, Swordfish &amp; Skyscraper: Advanced Eliminations Explained</h3>
+        <p class="card-excerpt">When the basics aren't enough, these fish patterns and chain techniques break open the hardest puzzles.</p>
+        <div class="card-meta"><span>10 min read</span></div>
+      </div>
+    </a>
+  </div>
+
+  <div class="blog-divider"></div>
+
+  <!-- ── QUICK GUIDES ── -->
+  <div class="blog-header" style="margin-bottom:20px">
+    <h2 class="blog-title">Quick <span>Reference</span></h2>
+  </div>
+
+  <div class="blog-small">
+    <a href="sudoku-naked-singles-technique.html" class="card-sm">
+      <div class="card-sm-ic">1️⃣</div>
+      <div class="card-sm-title">Naked Singles</div>
+      <div class="card-sm-sub">A cell where only one number can legally go. Always look for these first — they're free squares.</div>
+      <span class="card-sm-link">Read more →</span>
+    </a>
+    <a href="sudoku-hidden-singles-technique.html" class="card-sm">
+      <div class="card-sm-ic">👀</div>
+      <div class="card-sm-title">Hidden Singles</div>
+      <div class="card-sm-sub">A number that can only go in one cell within a row, column, or box — even if that cell has other candidates.</div>
+      <span class="card-sm-link">Read more →</span>
+    </a>
+    <a href="sudoku-pointing-pairs-technique.html" class="card-sm">
+      <div class="card-sm-ic">✂️</div>
+      <div class="card-sm-title">Pointing Pairs</div>
+      <div class="card-sm-sub">When a candidate in a box is confined to one row or column, it eliminates that candidate from the rest of that row or column.</div>
+      <span class="card-sm-link">Read more →</span>
+    </a>
+    <a href="sudoku-naked-pairs-technique.html" class="card-sm">
+      <div class="card-sm-ic">🔗</div>
+      <div class="card-sm-title">Naked Pairs</div>
+      <div class="card-sm-sub">Two cells in a unit that share only the same two candidates. All other cells in that unit can have those numbers removed.</div>
+      <span class="card-sm-link">Read more →</span>
+    </a>
+  </div>
+
+  <div class="blog-divider"></div>
+
+  <!-- ── HOW TO PLAY STRIP ── -->
+  <div class="how-strip">
+    <div class="how-left">
+      <div class="how-strip-title">How to Play <span>Sudoku</span></div>
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>The goal</strong> is to fill a 9×9 grid so every row, column, and 3×3 box contains the digits 1–9 exactly once.</div>
+        </div>
+        <div class="how-step">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>Start with given clues</strong> — the pre-filled numbers. Use them to eliminate candidates in connected rows, columns, and boxes.</div>
+        </div>
+        <div class="how-step">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Use the pencil (notes) mode</strong> to jot down candidate numbers in empty cells when you're not sure yet.</div>
+        </div>
+        <div class="how-step">
+          <div class="step-num">4</div>
+          <div class="step-text"><strong>Never guess</strong> — every well-formed Sudoku has exactly one solution reachable by logic alone.</div>
+        </div>
+        <div class="how-step">
+          <div class="step-num">5</div>
+          <div class="step-text"><strong>Use Hints</strong> sparingly. Challenge yourself — the satisfaction of a clean solve is the whole point.</div>
+        </div>
+      </div>
+    </div>
+    <div class="how-img">🧩</div>
+  </div>
+
+</section>
+
+<footer class="site-footer">
+  <div class="fi">
+    <div class="fb">
+      <div style="font-family:'Fraunces',Georgia,serif;font-size:19px;font-weight:900;letter-spacing:-.3px;font-optical-sizing:auto">Sudoku<em style="font-style:normal;color:var(--accent)">Daily</em></div>
+      <p>The cleanest free Sudoku on the web. Play daily puzzles, sharpen your mind, and enjoy the game.</p>
+    </div>
+    <div class="fc">
+      <h4>Play</h4>
+      <a href="index.html">Easy Sudoku</a>
+      <a href="index.html">Medium Sudoku</a>
+      <a href="index.html">Hard Sudoku</a>
+      <a href="index.html">Expert Sudoku</a>
+      <a href="index.html">Daily Puzzle</a>
+    </div>
+    <div class="fc">
+      <h4>Learn</h4>
+      <a href="how-to-play-sudoku.html">How to Play</a>
+      <a href="sudoku-guides-and-tips.html">All Articles</a>
+      <a href="sudoku-solving-techniques.html">Core Techniques</a>
+      <a href="advanced-sudoku-strategies.html">Advanced Strategies</a>
+    </div>
+    <div class="fc">
+      <h4>Site</h4>
+      <a href="about.html">About</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms-of-use.html">Terms of Use</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+  <div class="fb-btm">
+    <p>© 2026 SudokuDaily. All rights reserved.</p>
+    <p>Made with ♟ for puzzle lovers everywhere.</p>
+  </div>
+</footer>
+</body>
+</html>

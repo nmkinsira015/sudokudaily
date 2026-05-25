@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta name="theme-color" content="#100e0b">
+<title>Sudoku Guides, Tips & Strategy Articles — SudokuDaily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}a{text-decoration:none;color:inherit}button{font-family:inherit;cursor:pointer;outline:none}
+:root{--bg:#100e0b;--surface:#1c1914;--surface2:#252018;--border:#2a2520;--border2:#342e26;--text:#e8e0d0;--text-dim:#9a9088;--text-muted:#5a5248;--accent:#c9a96e;--accent-dim:rgba(201,169,110,.13);--hint:#3ecfb8;--warn:#e8a84a;--err:#e05c5c;--r:8px;--r-sm:5px}
+html,body{background:var(--bg);color:var(--text);font-family:'Outfit',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+.nav{width:100%;border-bottom:1px solid var(--border);background:rgba(16,14,11,.92);backdrop-filter:blur(14px);position:sticky;top:0;z-index:50}
+.nav-inner{max-width:1060px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-logo{font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:900;letter-spacing:-.4px;font-optical-sizing:auto}
+.nav-logo em{font-style:normal;color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{padding:6px 12px;border-radius:var(--r-sm);font-size:13px;font-weight:500;color:var(--text-dim);transition:.15s}
+.nav-link:hover{color:var(--text);background:var(--surface2)}
+.nav-link.active{color:var(--accent)}
+.nav-play{padding:7px 16px;background:var(--accent);border:none;border-radius:var(--r-sm);color:#fff;font-size:13px;font-weight:600;transition:.15s;margin-left:6px}
+.nav-play:hover{opacity:.85}
+@media(max-width:480px){.nav-link{display:none}.nav-link.mob{display:block}}
+footer{border-top:1px solid var(--border);margin-top:60px;padding:36px 24px}
+.footer-inner{max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between}
+.footer-brand p{font-size:12.5px;color:var(--text-muted);line-height:1.6;max-width:220px;margin-top:8px}
+.footer-col h4{font-size:11px;text-transform:uppercase;letter-spacing:1.1px;color:var(--text-muted);margin-bottom:12px}
+.footer-col a{display:block;font-size:13px;color:var(--text-dim);margin-bottom:7px;transition:.15s}
+.footer-col a:hover{color:var(--text)}
+.footer-bottom{max-width:1060px;margin:28px auto 0;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.footer-bottom p{font-size:11.5px;color:var(--text-muted)}
+.tag{font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:1px;padding:3px 9px;border-radius:20px;display:inline-block}
+.tag-strategy{background:rgba(201,169,110,.12);color:var(--accent)}
+.tag-beginner{background:rgba(62,207,184,.12);color:var(--hint)}
+.tag-tips{background:rgba(255,171,82,.12);color:var(--warn)}
+.tag-history{background:rgba(167,139,250,.12);color:#a78bfa}
+.tag-advanced{background:rgba(255,82,82,.12);color:var(--err)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color .18s,transform .18s,box-shadow .18s;display:flex;flex-direction:column}
+.card:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.card-img{width:100%;aspect-ratio:16/8;display:flex;align-items:center;justify-content:center;font-size:44px}
+.card-body{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column;gap:8px}
+.card-headline{font-family:'Fraunces',Georgia,serif;font-size:15px;font-weight:700;color:var(--text);line-height:1.35;font-optical-sizing:auto}
+.card-excerpt{font-size:12.5px;color:var(--text-dim);line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-meta{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text-muted)}
+.img-blue{background:linear-gradient(135deg,#0f1e3a,#162040)}
+.img-teal{background:linear-gradient(135deg,#0a2420,#0e2c28)}
+.img-amber{background:linear-gradient(135deg,#261a06,#2e2008)}
+.img-purple{background:linear-gradient(135deg,#1a1030,#1e1438)}
+.img-red{background:linear-gradient(135deg,#2a0a0a,#300c0c)}
+.img-green{background:linear-gradient(135deg,#0a2010,#0e2814)}
+
+.page-wrap{max-width:1060px;margin:0 auto;padding:52px 24px 60px}
+.ah-label{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:var(--accent);margin-bottom:10px}
+.ah-title{font-family:'Fraunces',serif;font-size:clamp(28px,5vw,44px);font-weight:900;color:var(--text);line-height:1.1;font-optical-sizing:auto;margin-bottom:14px}
+.ah-title span{color:var(--accent)}
+.ah-sub{font-size:15px;color:var(--text-dim);max-width:480px;line-height:1.65;margin-bottom:36px}
+.featured{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px 32px;display:flex;gap:24px;align-items:center;margin-bottom:32px;flex-wrap:wrap}
+.feat-ic{font-size:56px;flex-shrink:0}
+.feat-tag{font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:6px}
+.feat-title{font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:var(--text);margin-bottom:8px;font-optical-sizing:auto;line-height:1.3}
+.feat-exc{font-size:13px;color:var(--text-dim);line-height:1.6;max-width:520px;margin-bottom:14px}
+.feat-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;background:var(--accent);border-radius:var(--r-sm);color:#fff;font-size:13px;font-weight:600}
+.filter-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:28px;border-bottom:1px solid var(--border);padding-bottom:16px}
+.ftab{padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:none;color:var(--text-dim);font-size:12px;font-weight:500;transition:.15s;cursor:pointer}
+.ftab:hover{border-color:var(--border2);color:var(--text)}
+.ftab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.ag{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:800px){.ag{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.ag{grid-template-columns:1fr}.featured{padding:18px;gap:14px}.feat-ic{font-size:40px}}
+
+/* ── AD SLOTS ── */
+.ad-slot{width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:transparent}
+.ad-slot:empty{display:none}
+.ad-leaderboard:has(.ad-slot:empty){display:none}
+.ad-between:has(.ad-slot:empty){display:none}
+.ad-rectangle:has(.ad-slot:empty){display:none}
+.ad-inarticle:has(.ad-slot:empty){display:none}
+.ad-listing:has(.ad-slot:empty){display:none}
+.ad-sidebar:has(.ad-slot:empty){display:none}
+.ad-slot ins{display:block!important}
+/* Leaderboard: below nav, above game/content */
+.ad-leaderboard{width:100%;max-width:900px;margin:10px auto 0;padding:0 20px}
+.ad-leaderboard .ad-slot{}
+/* Rectangle: inside left panel on desktop, hidden on mobile */
+.ad-rectangle{width:100%}
+.ad-rectangle .ad-slot{}
+@media(max-width:620px){.ad-rectangle{display:none}}
+/* Between game and blog */
+.ad-between{width:100%;max-width:900px;margin:8px auto;padding:0 20px}
+.ad-between .ad-slot{}
+/* Article sidebar ad */
+.ad-sidebar{margin-top:14px}
+.ad-sidebar .ad-slot{}
+/* In-article ad (between sections) */
+.ad-inarticle{width:100%;margin:28px 0}
+.ad-inarticle .ad-slot{}
+/* Articles listing page banner */
+.ad-listing{width:100%;margin:0 0 28px}
+.ad-listing .ad-slot{}
+</style>
+
+<!-- AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+<a href="index.html" class="nav-logo">Sudoku<em>Daily</em></a>
+<div class="nav-links"><a href="how-to-play-sudoku.html" class="nav-link ">How to Play</a><a href="sudoku-guides-and-tips.html" class="nav-link mob active">Articles</a><a href="about.html" class="nav-link">About</a><a href="index.html" class="nav-play">▶ Play Now</a></div>
+</div></nav>
+<!-- AD: Leaderboard 728x90 — below nav -->
+<div class="ad-leaderboard">
+  <div class="ad-slot">
+    <!-- Paste your AdSense leaderboard code here -->
+    <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+  </div>
+</div>
+<div class="page-wrap">
+<div class="ah-label">Learn &amp; Improve</div>
+<h1 class="ah-title">Sudoku <span>Articles</span> &amp; Guides</h1>
+<p class="ah-sub">Everything you need to go from beginner to expert — strategies, history, tips, and deep dives into the logic of Sudoku.</p>
+<div class="featured">
+  <div class="feat-ic">🧠</div>
+  <div>
+    <div class="feat-tag">✦ Editor's Pick</div>
+    <h2 class="feat-title">The 5 Core Sudoku Techniques Every Solver Needs</h2>
+    <p class="feat-exc">From naked singles to hidden pairs — these five methods cover 90% of all puzzles. Master them and you'll rarely need to guess again.</p>
+    <a href="sudoku-solving-techniques.html" class="feat-btn">Read Article →</a>
+  </div>
+</div>
+<!-- AD: Listing banner — above article grid -->
+<div class="ad-listing">
+  <div class="ad-slot">
+    <!-- Paste your AdSense banner code here -->
+    <!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+  </div>
+</div>
+<div class="filter-bar" id="fb">
+  <button class="ftab active" data-f="all">All Articles</button>
+  <button class="ftab" data-f="strategy">Strategy</button>
+  <button class="ftab" data-f="beginner">Beginner</button>
+  <button class="ftab" data-f="tips">Tips</button>
+  <button class="ftab" data-f="history">History</button>
+  <button class="ftab" data-f="advanced">Advanced</button>
+</div>
+<div id="ag" class="ag"><a href="sudoku-solving-techniques.html" class="card">
+<div class="card-img img-blue">🧠</div>
+<div class="card-body">
+  <span class="tag tag-strategy">Strategy</span>
+  <h3 class="card-headline">The 5 Core Sudoku Techniques Every Solver Needs</h3>
+  <p class="card-excerpt">From naked singles to hidden pairs — these five methods cover 90% of puzzles you'll ever encounter.</p>
+  <div class="card-meta"><span>8 min read</span></div>
+</div></a>
+<a href="how-to-solve-sudoku-for-beginners.html" class="card">
+<div class="card-img img-teal">🔢</div>
+<div class="card-body">
+  <span class="tag tag-beginner">Beginner</span>
+  <h3 class="card-headline">How to Solve Sudoku: A Complete Beginner's Guide</h3>
+  <p class="card-excerpt">Never played before? Start here. Rules, the grid, and your very first solve — step by step.</p>
+  <div class="card-meta"><span>5 min read</span></div>
+</div></a>
+<a href="how-to-solve-sudoku-faster.html" class="card">
+<div class="card-img img-amber">⚡</div>
+<div class="card-body">
+  <span class="tag tag-tips">Tips</span>
+  <h3 class="card-headline">How to Solve Sudoku Faster — 7 Speed Tricks</h3>
+  <p class="card-excerpt">These habits can cut your solve time by 30% or more.</p>
+  <div class="card-meta"><span>4 min read</span></div>
+</div></a>
+<a href="history-of-sudoku.html" class="card">
+<div class="card-img img-purple">🏛️</div>
+<div class="card-body">
+  <span class="tag tag-history">History</span>
+  <h3 class="card-headline">The Surprising Origin of Sudoku (It's Not Japanese)</h3>
+  <p class="card-excerpt">The real story starts in 18th-century Switzerland with Euler's Latin Squares.</p>
+  <div class="card-meta"><span>6 min read</span></div>
+</div></a>
+<a href="advanced-sudoku-strategies.html" class="card">
+<div class="card-img img-red">🎯</div>
+<div class="card-body">
+  <span class="tag tag-advanced">Advanced</span>
+  <h3 class="card-headline">X-Wing, Swordfish and Skyscraper: Advanced Eliminations</h3>
+  <p class="card-excerpt">When the basics aren't enough, these techniques break open the hardest puzzles.</p>
+  <div class="card-meta"><span>10 min read</span></div>
+</div></a>
+<a href="sudoku-solving-techniques.html" class="card">
+<div class="card-img img-green">✂️</div>
+<div class="card-body">
+  <span class="tag tag-strategy">Strategy</span>
+  <h3 class="card-headline">Understanding Naked Pairs and Hidden Pairs</h3>
+  <p class="card-excerpt">Two of the most powerful elimination techniques — explained with worked examples.</p>
+  <div class="card-meta"><span>5 min read</span></div>
+</div></a>
+<a href="how-to-solve-sudoku-faster.html" class="card">
+<div class="card-img img-blue">🧬</div>
+<div class="card-body">
+  <span class="tag tag-tips">Tips</span>
+  <h3 class="card-headline">Why Sudoku Is Good for Your Brain</h3>
+  <p class="card-excerpt">Research on cognitive benefits, memory, and why daily puzzles are a legitimate brain workout.</p>
+  <div class="card-meta"><span>4 min read</span></div>
+</div></a>
+<a href="how-to-solve-sudoku-for-beginners.html" class="card">
+<div class="card-img img-teal">📊</div>
+<div class="card-body">
+  <span class="tag tag-beginner">Beginner</span>
+  <h3 class="card-headline">The Difference Between Easy, Medium, Hard and Expert</h3>
+  <p class="card-excerpt">What changes as difficulty increases? It's not just fewer clues.</p>
+  <div class="card-meta"><span>5 min read</span></div>
+</div></a></div>
+</div>
+<script>
+const DATA=[["The 5 Core Sudoku Techniques Every Solver Needs", "From naked singles to hidden pairs \u2014 these five methods cover 90% of puzzles you'll ever encounter.", "strategy", "\ud83e\udde0", "img-blue", "8 min", "sudoku-solving-techniques.html"], ["How to Solve Sudoku: A Complete Beginner's Guide", "Never played before? Start here. Rules, the grid, and your very first solve \u2014 step by step.", "beginner", "\ud83d\udd22", "img-teal", "5 min", "how-to-solve-sudoku-for-beginners.html"], ["How to Solve Sudoku Faster \u2014 7 Speed Tricks", "These habits can cut your solve time by 30% or more.", "tips", "\u26a1", "img-amber", "4 min", "how-to-solve-sudoku-faster.html"], ["The Surprising Origin of Sudoku (It's Not Japanese)", "The real story starts in 18th-century Switzerland with Euler's Latin Squares.", "history", "\ud83c\udfdb\ufe0f", "img-purple", "6 min", "history-of-sudoku.html"], ["X-Wing, Swordfish and Skyscraper: Advanced Eliminations", "When the basics aren't enough, these techniques break open the hardest puzzles.", "advanced", "\ud83c\udfaf", "img-red", "10 min", "advanced-sudoku-strategies.html"], ["Understanding Naked Pairs and Hidden Pairs", "Two of the most powerful elimination techniques \u2014 explained with worked examples.", "strategy", "\u2702\ufe0f", "img-green", "5 min", "sudoku-solving-techniques.html"], ["Why Sudoku Is Good for Your Brain", "Research on cognitive benefits, memory, and why daily puzzles are a legitimate brain workout.", "tips", "\ud83e\uddec", "img-blue", "4 min", "how-to-solve-sudoku-faster.html"], ["The Difference Between Easy, Medium, Hard and Expert", "What changes as difficulty increases? It's not just fewer clues.", "beginner", "\ud83d\udcca", "img-teal", "5 min", "how-to-solve-sudoku-for-beginners.html"]];
+document.getElementById('fb').addEventListener('click',function(e){
+  var btn=e.target.closest('.ftab');if(!btn)return;
+  document.querySelectorAll('.ftab').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  var f=btn.dataset.f;
+  var list=f==='all'?DATA:DATA.filter(function(a){return a[2]===f});
+  document.getElementById('ag').innerHTML=list.map(function(a){
+    return '<a href="'+a[6]+'" class="card"><div class="card-img '+a[4]+'">'+a[3]+'</div><div class="card-body"><span class="tag tag-'+a[2]+'">'+a[2].charAt(0).toUpperCase()+a[2].slice(1)+'</span><h3 class="card-headline">'+a[0]+'</h3><p class="card-excerpt">'+a[1]+'</p><div class="card-meta"><span>'+a[5]+' read</span></div></div></a>';
+  }).join('');
+});
+</script>
+<footer><div class="footer-inner">
+<div class="footer-brand"><div class="nav-logo" style="font-family:'Fraunces',serif;font-size:19px;font-weight:900">Sudoku<em style="font-style:normal;color:var(--accent)">Daily</em></div><p>The cleanest free Sudoku on the web. Play daily puzzles, improve your skills.</p></div>
+<div class="footer-col"><h4>Play</h4><a href="index.html">Easy Sudoku</a><a href="index.html">Medium Sudoku</a><a href="index.html">Hard Sudoku</a><a href="index.html">Daily Puzzle</a></div>
+<div class="footer-col"><h4>Learn</h4><a href="how-to-play-sudoku.html">How to Play</a><a href="sudoku-guides-and-tips.html">All Articles</a><a href="sudoku-solving-techniques.html">Core Techniques</a><a href="advanced-sudoku-strategies.html">Advanced Strategies</a></div>
+<div class="footer-col"><h4>Site</h4><a href="about.html">About</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-use.html">Terms of Use</a><a href="contact.html">Contact</a></div>
+</div><div class="footer-bottom"><p>© 2026 SudokuDaily. All rights reserved.</p><p>Made with ♟ for puzzle lovers.</p></div></footer>
+</body>
+</html>

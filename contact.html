@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta name="theme-color" content="#100e0b">
+<title>Contact Us — SudokuDaily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}a{text-decoration:none;color:inherit}button{font-family:inherit;cursor:pointer;outline:none}
+:root{--bg:#100e0b;--surface:#1c1914;--surface2:#252018;--border:#2a2520;--border2:#342e26;--text:#e8e0d0;--text-dim:#9a9088;--text-muted:#5a5248;--accent:#c9a96e;--accent-dim:rgba(201,169,110,.13);--hint:#3ecfb8;--warn:#e8a84a;--err:#e05c5c;--r:8px;--r-sm:5px}
+html,body{background:var(--bg);color:var(--text);font-family:'Outfit',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+.nav{width:100%;border-bottom:1px solid var(--border);background:rgba(16,14,11,.92);backdrop-filter:blur(14px);position:sticky;top:0;z-index:50}
+.nav-inner{max-width:1060px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-logo{font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:900;letter-spacing:-.4px;font-optical-sizing:auto}
+.nav-logo em{font-style:normal;color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{padding:6px 12px;border-radius:var(--r-sm);font-size:13px;font-weight:500;color:var(--text-dim);transition:.15s}
+.nav-link:hover{color:var(--text);background:var(--surface2)}
+.nav-link.active{color:var(--accent)}
+.nav-play{padding:7px 16px;background:var(--accent);border:none;border-radius:var(--r-sm);color:#fff;font-size:13px;font-weight:600;transition:.15s;margin-left:6px}
+.nav-play:hover{opacity:.85}
+@media(max-width:480px){.nav-link{display:none}.nav-link.mob{display:block}}
+footer{border-top:1px solid var(--border);margin-top:60px;padding:36px 24px}
+.footer-inner{max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between}
+.footer-brand p{font-size:12.5px;color:var(--text-muted);line-height:1.6;max-width:220px;margin-top:8px}
+.footer-col h4{font-size:11px;text-transform:uppercase;letter-spacing:1.1px;color:var(--text-muted);margin-bottom:12px}
+.footer-col a{display:block;font-size:13px;color:var(--text-dim);margin-bottom:7px;transition:.15s}
+.footer-col a:hover{color:var(--text)}
+.footer-bottom{max-width:1060px;margin:28px auto 0;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.footer-bottom p{font-size:11.5px;color:var(--text-muted)}
+
+.contact-wrap{max-width:860px;margin:0 auto;padding:52px 24px 60px;display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:start}
+@media(max-width:740px){.contact-wrap{grid-template-columns:1fr;gap:36px}}
+.contact-hero .legal-label{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:var(--accent);margin-bottom:10px}
+.contact-hero h1{font-family:'Fraunces',serif;font-size:clamp(26px,5vw,40px);font-weight:900;color:var(--text);line-height:1.1;font-optical-sizing:auto;margin-bottom:14px}
+.contact-hero h1 span{color:var(--accent)}
+.contact-hero p{font-size:14.5px;color:var(--text-dim);line-height:1.75;margin-bottom:28px}
+/* info cards */
+.info-cards{display:flex;flex-direction:column;gap:12px}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.ic-icon{font-size:22px;flex-shrink:0;width:28px;text-align:center;margin-top:1px}
+.ic-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+.ic-body{font-size:12.5px;color:var(--text-dim);line-height:1.55}
+.ic-body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+/* form */
+.form-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px}
+.form-title{font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:var(--text);margin-bottom:20px;font-optical-sizing:auto}
+.form-title span{color:var(--accent)}
+
+/* faq strip */
+.faq-strip{max-width:860px;margin:0 auto;padding:0 24px 60px}
+.faq-title{font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:var(--text);margin-bottom:20px;font-optical-sizing:auto}
+.faq-title span{color:var(--accent)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.faq-grid{grid-template-columns:1fr}}
+.faq-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+.faq-q{font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:7px}
+.faq-a{font-size:12.5px;color:var(--text-dim);line-height:1.65}
+.faq-a a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+.email-card{text-align:center;padding:28px 20px;border-bottom:1px solid var(--border);margin-bottom:22px}
+.email-ic{font-size:44px;margin-bottom:12px}
+.email-label{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted);margin-bottom:8px}
+.email-addr{display:inline-block;font-size:18px;font-weight:700;color:var(--accent);letter-spacing:-.2px;margin-bottom:14px;word-break:break-all}
+.email-addr:hover{text-decoration:underline;text-underline-offset:3px}
+.email-note{font-size:12.5px;color:var(--text-dim);line-height:1.65;max-width:280px;margin:0 auto 18px}
+.email-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 22px;background:var(--accent);border-radius:var(--r-sm);color:#fff;font-size:13px;font-weight:600;transition:.15s}
+.email-btn:hover{opacity:.85}
+.email-topics{display:flex;flex-direction:column;gap:10px}
+.et-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:4px}
+.et-item{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--text-dim);line-height:1.6}
+.et-item a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.et-ic{font-size:16px;flex-shrink:0;margin-top:1px}
+.et-item strong{color:var(--text)}
+
+/* ── AD SLOTS ── */
+.ad-slot{width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:transparent}
+.ad-slot:empty{display:none}
+.ad-leaderboard:has(.ad-slot:empty){display:none}
+.ad-between:has(.ad-slot:empty){display:none}
+.ad-rectangle:has(.ad-slot:empty){display:none}
+.ad-inarticle:has(.ad-slot:empty){display:none}
+.ad-listing:has(.ad-slot:empty){display:none}
+.ad-sidebar:has(.ad-slot:empty){display:none}
+.ad-slot ins{display:block!important}
+.ad-leaderboard{width:100%;max-width:1060px;margin:10px auto 4px;padding:0 24px}
+.ad-leaderboard .ad-slot{}
+.ad-rectangle{width:100%}
+.ad-rectangle .ad-slot{}
+@media(max-width:620px){.ad-rectangle{display:none}}
+.ad-between{width:100%;max-width:900px;margin:8px auto;padding:0 20px}
+.ad-between .ad-slot{}
+.ad-sidebar{margin-top:14px}
+.ad-sidebar .ad-slot{}
+.ad-inarticle{width:100%;margin:28px 0}
+.ad-inarticle .ad-slot{}
+.ad-listing{width:100%;margin:0 0 28px}
+.ad-listing .ad-slot{}
+</style>
+
+<!-- AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+<a href="index.html" class="nav-logo">Sudoku<em>Daily</em></a>
+<div class="nav-links"><a href="how-to-play-sudoku.html" class="nav-link ">How to Play</a><a href="sudoku-guides-and-tips.html" class="nav-link mob">Articles</a><a href="about.html" class="nav-link">About</a><a href="index.html" class="nav-play">▶ Play Now</a></div>
+</div></nav>
+<!-- AD: Leaderboard 728x90 — paste AdSense code inside -->
+<div class="ad-leaderboard"><div class="ad-slot">
+<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({})</script> -->
+</div></div>
+<div class="contact-wrap">
+
+  <!-- LEFT: hero + info cards -->
+  <div>
+    <div class="contact-hero">
+      <div class="legal-label">Get in Touch</div>
+      <h1>Contact <span>Us</span></h1>
+      <p>Have a question, found a bug, want to suggest a feature, or just want to say hello? We'd love to hear from you. Fill in the form or reach out through one of the channels below.</p>
+    </div>
+
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="ic-icon">🐛</div>
+        <div>
+          <div class="ic-title">Report a Bug</div>
+          <div class="ic-body">Found a broken puzzle or something not working right? Select "Bug Report" in the form and describe what happened. We fix reported bugs within 48 hours.</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">💡</div>
+        <div>
+          <div class="ic-title">Feature Suggestions</div>
+          <div class="ic-body">We read every suggestion. Many features on this site came from player feedback — don't hesitate to share your ideas.</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">📰</div>
+        <div>
+          <div class="ic-title">Content & Partnerships</div>
+          <div class="ic-body">For editorial collaborations, advertising enquiries, or partnership opportunities, please select the relevant category in the form.</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">⚖️</div>
+        <div>
+          <div class="ic-title">Legal & Privacy</div>
+          <div class="ic-body">For privacy requests, data deletion, or legal matters, please review our <a href="privacy-policy.html">Privacy Policy</a> and <a href="terms-of-use.html">Terms of Use</a> first, then contact us if needed.</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">⏱</div>
+        <div>
+          <div class="ic-title">Response Time</div>
+          <div class="ic-body">We typically respond within <strong style="color:var(--text)">1–2 business days</strong>. Bug reports are prioritised and addressed faster.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: email contact -->
+  <div>
+    <div class="form-card">
+      <div class="form-title">Reach <span>Us Directly</span></div>
+      <div class="email-card">
+        <div class="email-ic">✉️</div>
+        <div class="email-label">Email us at</div>
+        <a href="mailto:hello@sudokudaily.online" class="email-addr">hello@sudokudaily.online</a>
+        <p class="email-note">We typically reply within 1–2 business days. Please include as much detail as possible so we can help you quickly.</p>
+        <a href="mailto:hello@sudokudaily.online" class="email-btn">Open in Mail →</a>
+      </div>
+      <div class="email-topics">
+        <div class="et-label">What to include in your email</div>
+        <div class="et-item"><span class="et-ic">🐛</span><div><strong>Bug report</strong> — describe what happened, which browser/device, and which puzzle difficulty</div></div>
+        <div class="et-item"><span class="et-ic">💡</span><div><strong>Feature idea</strong> — describe the feature and why it would improve the game</div></div>
+        <div class="et-item"><span class="et-ic">📰</span><div><strong>Partnership</strong> — include your site/brand and what you have in mind</div></div>
+        <div class="et-item"><span class="et-ic">⚖️</span><div><strong>Privacy / legal</strong> — reference the relevant section of our <a href="privacy-policy.html">Privacy Policy</a></div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FAQ STRIP -->
+<div class="faq-strip">
+  <h2 class="faq-title">Common <span>Questions</span></h2>
+  <div class="faq-grid">
+    <div class="faq-card">
+      <div class="faq-q">Is SudokuDaily completely free?</div>
+      <div class="faq-a">Yes — 100% free to play, forever. We're supported by non-intrusive advertising. No account, no subscription, no paywalls.</div>
+    </div>
+    <div class="faq-card">
+      <div class="faq-q">My progress was lost. Can it be recovered?</div>
+      <div class="faq-a">Game progress is saved in your browser's localStorage. Clearing browser data or switching browsers will reset it. We don't store progress server-side.</div>
+    </div>
+    <div class="faq-card">
+      <div class="faq-q">A puzzle seems to have no solution. What do I do?</div>
+      <div class="faq-a">All puzzles are validated to have exactly one solution before publishing. If you're stuck, try the Hint feature or use <a href="sudoku-solving-techniques.html">our techniques guide</a>. If you still believe it's broken, report it.</div>
+    </div>
+    <div class="faq-card">
+      <div class="faq-q">Can I suggest a new game type?</div>
+      <div class="faq-a">Absolutely — we welcome feature ideas. Use the contact form above and select "Feature Suggestion". Popular requests get prioritised.</div>
+    </div>
+    <div class="faq-card">
+      <div class="faq-q">How do I request deletion of my data?</div>
+      <div class="faq-a">Since we don't store personal data from gameplay, there's nothing to delete on our end. If you contacted us previously, use the form above with category "Privacy / Legal" to request deletion of that correspondence.</div>
+    </div>
+    <div class="faq-card">
+      <div class="faq-q">Do you have a mobile app?</div>
+      <div class="faq-a">Not yet — but SudokuDaily works great in mobile browsers and can be added to your home screen as a PWA. A native app may be coming in the future.</div>
+    </div>
+  </div>
+</div>
+
+
+<footer><div class="footer-inner">
+<div class="footer-brand"><div class="nav-logo" style="font-family:'Fraunces',serif;font-size:19px;font-weight:900">Sudoku<em style="font-style:normal;color:var(--accent)">Daily</em></div><p>The cleanest free Sudoku on the web. Play daily puzzles, sharpen your mind, and enjoy the game.</p></div>
+<div class="footer-col"><h4>Play</h4><a href="index.html">Easy Sudoku</a><a href="index.html">Medium Sudoku</a><a href="index.html">Hard Sudoku</a><a href="index.html">Daily Puzzle</a></div>
+<div class="footer-col"><h4>Learn</h4><a href="how-to-play-sudoku.html">How to Play</a><a href="sudoku-guides-and-tips.html">All Articles</a><a href="sudoku-solving-techniques.html">Core Techniques</a><a href="advanced-sudoku-strategies.html">Advanced Strategies</a></div>
+<div class="footer-col"><h4>Site</h4><a href="about.html">About</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-use.html">Terms of Use</a><a href="contact.html">Contact</a></div>
+</div><div class="footer-bottom"><p>© 2026 SudokuDaily. All rights reserved.</p><p>Made with ♟ for puzzle lovers.</p></div></footer>
+</body>
+</html>

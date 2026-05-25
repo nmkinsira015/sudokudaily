@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta name="theme-color" content="#100e0b">
+<title>Terms of Use — SudokuDaily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}a{text-decoration:none;color:inherit}button{font-family:inherit;cursor:pointer;outline:none}
+:root{--bg:#100e0b;--surface:#1c1914;--surface2:#252018;--border:#2a2520;--border2:#342e26;--text:#e8e0d0;--text-dim:#9a9088;--text-muted:#5a5248;--accent:#c9a96e;--accent-dim:rgba(201,169,110,.13);--hint:#3ecfb8;--warn:#e8a84a;--err:#e05c5c;--r:8px;--r-sm:5px}
+html,body{background:var(--bg);color:var(--text);font-family:'Outfit',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+.nav{width:100%;border-bottom:1px solid var(--border);background:rgba(16,14,11,.92);backdrop-filter:blur(14px);position:sticky;top:0;z-index:50}
+.nav-inner{max-width:1060px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-logo{font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:900;letter-spacing:-.4px;font-optical-sizing:auto}
+.nav-logo em{font-style:normal;color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{padding:6px 12px;border-radius:var(--r-sm);font-size:13px;font-weight:500;color:var(--text-dim);transition:.15s}
+.nav-link:hover{color:var(--text);background:var(--surface2)}
+.nav-link.active{color:var(--accent)}
+.nav-play{padding:7px 16px;background:var(--accent);border:none;border-radius:var(--r-sm);color:#fff;font-size:13px;font-weight:600;transition:.15s;margin-left:6px}
+.nav-play:hover{opacity:.85}
+@media(max-width:480px){.nav-link{display:none}.nav-link.mob{display:block}}
+footer{border-top:1px solid var(--border);margin-top:60px;padding:36px 24px}
+.footer-inner{max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between}
+.footer-brand p{font-size:12.5px;color:var(--text-muted);line-height:1.6;max-width:220px;margin-top:8px}
+.footer-col h4{font-size:11px;text-transform:uppercase;letter-spacing:1.1px;color:var(--text-muted);margin-bottom:12px}
+.footer-col a{display:block;font-size:13px;color:var(--text-dim);margin-bottom:7px;transition:.15s}
+.footer-col a:hover{color:var(--text)}
+.footer-bottom{max-width:1060px;margin:28px auto 0;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.footer-bottom p{font-size:11.5px;color:var(--text-muted)}
+
+.legal-wrap{max-width:800px;margin:0 auto;padding:52px 24px 60px}
+.legal-hero{margin-bottom:44px;padding-bottom:28px;border-bottom:1px solid var(--border)}
+.legal-label{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:var(--accent);margin-bottom:10px}
+.legal-title{font-family:'Fraunces',serif;font-size:clamp(26px,5vw,42px);font-weight:900;color:var(--text);line-height:1.1;font-optical-sizing:auto;margin-bottom:12px}
+.legal-title span{color:var(--accent)}
+.legal-meta{font-size:12.5px;color:var(--text-muted)}
+.legal-body h2{font-family:'Fraunces',serif;font-size:19px;font-weight:700;color:var(--text);margin:36px 0 12px;font-optical-sizing:auto;padding-top:8px}
+.legal-body h3{font-size:15px;font-weight:600;color:var(--text);margin:22px 0 8px}
+.legal-body p{font-size:14px;color:var(--text-dim);line-height:1.8;margin-bottom:16px}
+.legal-body ul,.legal-body ol{padding-left:22px;margin-bottom:16px}
+.legal-body li{font-size:14px;color:var(--text-dim);line-height:1.75;margin-bottom:6px}
+.legal-body strong{color:var(--text);font-weight:600}
+.legal-body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.legal-body a:hover{opacity:.8}
+.legal-callout{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--r);padding:14px 18px;margin:20px 0;font-size:13.5px;color:var(--text-dim);line-height:1.7}
+.legal-callout strong{display:block;color:var(--accent);font-size:10px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px}
+.divider{height:1px;background:var(--border);margin:32px 0}
+@media(max-width:480px){.legal-wrap{padding:36px 16px 48px}}
+
+/* ── AD SLOTS ── */
+.ad-slot{width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:transparent}
+.ad-slot:empty{display:none}
+.ad-leaderboard:has(.ad-slot:empty){display:none}
+.ad-between:has(.ad-slot:empty){display:none}
+.ad-rectangle:has(.ad-slot:empty){display:none}
+.ad-inarticle:has(.ad-slot:empty){display:none}
+.ad-listing:has(.ad-slot:empty){display:none}
+.ad-sidebar:has(.ad-slot:empty){display:none}
+.ad-slot ins{display:block!important}
+.ad-leaderboard{width:100%;max-width:1060px;margin:10px auto 4px;padding:0 24px}
+.ad-leaderboard .ad-slot{}
+.ad-rectangle{width:100%}
+.ad-rectangle .ad-slot{}
+@media(max-width:620px){.ad-rectangle{display:none}}
+.ad-between{width:100%;max-width:900px;margin:8px auto;padding:0 20px}
+.ad-between .ad-slot{}
+.ad-sidebar{margin-top:14px}
+.ad-sidebar .ad-slot{}
+.ad-inarticle{width:100%;margin:28px 0}
+.ad-inarticle .ad-slot{}
+.ad-listing{width:100%;margin:0 0 28px}
+.ad-listing .ad-slot{}
+</style>
+
+<!-- AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+<a href="index.html" class="nav-logo">Sudoku<em>Daily</em></a>
+<div class="nav-links"><a href="how-to-play-sudoku.html" class="nav-link ">How to Play</a><a href="sudoku-guides-and-tips.html" class="nav-link mob">Articles</a><a href="about.html" class="nav-link">About</a><a href="index.html" class="nav-play">▶ Play Now</a></div>
+</div></nav>
+<!-- AD: Leaderboard 728x90 — paste AdSense code inside -->
+<div class="ad-leaderboard"><div class="ad-slot">
+<!-- <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({})</script> -->
+</div></div>
+<div class="legal-wrap">
+  <div class="legal-hero">
+    <div class="legal-label">Legal</div>
+    <h1 class="legal-title">Terms <span>of Use</span></h1>
+    <p class="legal-meta">Last updated: 21 May 2026 &nbsp;·&nbsp; Effective immediately</p>
+  </div>
+  <div class="legal-body">
+
+    <div class="legal-callout">
+      <strong>Plain English Summary</strong>
+      Use the site fairly, don't try to break it or scrape it commercially, and understand that we provide it as-is. That's the gist of it.
+    </div>
+
+    <h2>1. Acceptance of Terms</h2>
+    <p>By accessing or using SudokuDaily ("the Site"), you agree to be bound by these Terms of Use. If you do not agree to these terms, please do not use the Site. These terms apply to all visitors, users, and others who access the Site.</p>
+
+    <h2>2. Use of the Site</h2>
+    <p>SudokuDaily grants you a limited, non-exclusive, non-transferable licence to access and use the Site for personal, non-commercial purposes. You agree not to:</p>
+    <ul>
+      <li>Use the Site for any unlawful purpose or in violation of any applicable regulations</li>
+      <li>Attempt to gain unauthorised access to any part of the Site or its infrastructure</li>
+      <li>Use automated tools, bots, or scrapers to extract content or data from the Site at scale without prior written permission</li>
+      <li>Reproduce, duplicate, copy, sell, or exploit any portion of the Site for commercial purposes without express written consent</li>
+      <li>Transmit any harmful, offensive, or disruptive content through any contact features</li>
+      <li>Interfere with or disrupt the integrity or performance of the Site</li>
+    </ul>
+
+    <h2>3. Intellectual Property</h2>
+    <p>All content on SudokuDaily — including but not limited to text, graphics, game code, puzzle algorithms, user interface design, and article content — is the property of SudokuDaily or its content contributors and is protected by applicable intellectual property laws.</p>
+    <p>You may share links to our articles and pages freely. You may not reproduce substantial portions of our written content without attribution and a link back to the original page.</p>
+    <p>The game mechanics of Sudoku itself are not proprietary — the puzzle format is in the public domain. Our specific implementation, code, and design are protected.</p>
+
+    <h2>4. Puzzles and Game Content</h2>
+    <p>All Sudoku puzzles on this Site are algorithmically generated and guaranteed to have a unique solution. We make reasonable efforts to ensure puzzle quality and correctness, but we do not warrant that every puzzle is error-free. If you encounter a puzzle you believe has no valid solution, please contact us.</p>
+
+    <h2>5. Disclaimers and Limitation of Liability</h2>
+    <p>The Site is provided on an <strong>"as is" and "as available"</strong> basis without warranties of any kind, either express or implied. We do not warrant that:</p>
+    <ul>
+      <li>The Site will be uninterrupted, error-free, or secure</li>
+      <li>Any errors or defects will be corrected</li>
+      <li>The Site is free of viruses or other harmful components</li>
+    </ul>
+    <p>To the fullest extent permitted by law, SudokuDaily shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of or inability to use the Site.</p>
+
+    <h2>6. Third-Party Links and Services</h2>
+    <p>The Site may contain links to third-party websites or services. These links are provided for convenience only. We have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites. We encourage you to review the terms and privacy policies of any third-party sites you visit.</p>
+
+    <h2>7. Advertising</h2>
+    <p>SudokuDaily is a free service supported by advertising. By using the Site, you acknowledge that advertisements may be displayed. We are not responsible for the content of third-party advertisements.</p>
+
+    <h2>8. Modifications to the Site</h2>
+    <p>We reserve the right to modify, suspend, or discontinue the Site (or any part of it) at any time with or without notice. We shall not be liable to you or any third party for any modification, suspension, or discontinuation of the service.</p>
+
+    <h2>9. Changes to These Terms</h2>
+    <p>We reserve the right to update these Terms of Use at any time. Changes will be posted on this page with an updated date. Your continued use of the Site following any changes constitutes acceptance of the new terms.</p>
+
+    <h2>10. Governing Law</h2>
+    <p>These Terms shall be governed by and construed in accordance with applicable law. Any disputes shall be subject to the exclusive jurisdiction of the relevant courts.</p>
+
+    <h2>11. Contact</h2>
+    <p>If you have questions about these Terms of Use, please contact us via our <a href="contact.html">Contact page</a>.</p>
+
+  </div>
+</div>
+<footer><div class="footer-inner">
+<div class="footer-brand"><div class="nav-logo" style="font-family:'Fraunces',serif;font-size:19px;font-weight:900">Sudoku<em style="font-style:normal;color:var(--accent)">Daily</em></div><p>The cleanest free Sudoku on the web. Play daily puzzles, sharpen your mind, and enjoy the game.</p></div>
+<div class="footer-col"><h4>Play</h4><a href="index.html">Easy Sudoku</a><a href="index.html">Medium Sudoku</a><a href="index.html">Hard Sudoku</a><a href="index.html">Daily Puzzle</a></div>
+<div class="footer-col"><h4>Learn</h4><a href="how-to-play-sudoku.html">How to Play</a><a href="sudoku-guides-and-tips.html">All Articles</a><a href="sudoku-solving-techniques.html">Core Techniques</a><a href="advanced-sudoku-strategies.html">Advanced Strategies</a></div>
+<div class="footer-col"><h4>Site</h4><a href="about.html">About</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-use.html">Terms of Use</a><a href="contact.html">Contact</a></div>
+</div><div class="footer-bottom"><p>© 2026 SudokuDaily. All rights reserved.</p><p>Made with ♟ for puzzle lovers.</p></div></footer>
+</body>
+</html>
